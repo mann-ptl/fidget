@@ -37,11 +37,11 @@ const schema = {
 const theme = "github-light-high-contrast";
 ---
 <Base title={title} description={p.seo} path={path} image={`/og/${p.slug}.png`} markdown={`${path}.md`} schema={schema}>
-  {/* The first frame waits for the stage, or on a slow computer a part would have nowhere to move to. */}
-  <link slot="head" rel="expect" href="#stage" blocking="render" />
+  {/* The first frame waits for the stage, or on a slow computer a part would have nowhere to move to. It waits for what follows, because Chrome goes on as soon as the stage opens, when the part is not in it yet. */}
+  <link slot="head" rel="expect" href="#rest" blocking="render" />
   <div id="stage" class="stage big" style={`--bg:${p.bg};--fg:${p.ink}`}><Stage slug={p.slug} client:load /></div>
 
-  <div class="page">
+  <div id="rest" class="page">
     <header>
       <h1>{p.name}</h1>
       <p class="line">{p.line}</p>

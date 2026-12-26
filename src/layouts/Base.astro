@@ -11,6 +11,8 @@ const url = `${site}${path}`;
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    {/* Lets a page move to the next one. Chrome can ask for this before a stylesheet has arrived, and then calls the move off. */}
+    <style is:inline>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
