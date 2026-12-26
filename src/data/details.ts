@@ -1,7 +1,7 @@
 // TODO before launch: fill in contact and hosting. Whatever is empty stays off the site, and the build lists what is missing.
 
 /** The licence people may use the code under, and a link to its text. Shown in the footer, on every component page and in the files for agents. */
-export const licence = { name: "MIT", url: "https://github.com/mannwp/fidget/blob/main/LICENSE" };
+export const licence = { name: "MIT", url: "https://github.com/mann-ptl/fidget/blob/main/LICENSE" };
 
 /** TODO: where people can reach you. Either one is enough. Turns on the Contact page and its links. */
 export const contact = { email: "", issues: "" };
