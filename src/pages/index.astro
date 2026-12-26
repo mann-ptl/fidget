@@ -7,7 +7,7 @@ import CopyMark from "@/site/CopyMark.astro";
 import Pick from "@/site/Pick.astro";
 import { PAGE, wordsOf } from "@/site/find";
 import { types, type Part } from "@/data/catalog";
-import { licence, maker } from "@/data/details";
+import { licence, maker, repo } from "@/data/details";
 import { addCommand, catalog, keycaps, markdownOf, sharedSize, site, sizeOf } from "@/data/source";
 
 const title = "Fidget: animated React components made of real materials";
@@ -30,7 +30,7 @@ const schema = {
   "@graph": [
     { "@type": "WebSite", "@id": `${site}/#site`, name: "Fidget", url: site, description },
     {
-      "@type": "SoftwareApplication", name: "Fidget", url: site, description, image: `${site}/og/index.png`, applicationCategory: "DeveloperApplication", operatingSystem: "Any", softwareRequirements: "React 19",
+      "@type": "SoftwareApplication", name: "Fidget", url: site, description, image: `${site}/og/index.png`, applicationCategory: "DeveloperApplication", operatingSystem: "Any", softwareRequirements: "React 19", sameAs: repo, offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
       keywords: "React components, animated React components, animated UI components, shadcn registry",
       ...(licence.url && { license: licence.url }), ...(maker.name && { author: { "@type": maker.type, name: maker.name, ...(maker.url && { url: maker.url }) } }),
     },
@@ -51,7 +51,7 @@ const schema = {
     <div class="say">
       <h1>React components that behave like real materials.</h1>
       <div>
-        <p>Mercury, frost, ferrofluid, wet ink. Underneath, each one is an ordinary toggle, slider or date picker with proper keyboard support and no dependencies.</p>
+        <p>Mercury, frost, ferrofluid, wet ink. Underneath, each one is an ordinary toggle, slider or date picker with proper keyboard support and no dependencies. Free, under the MIT licence.</p>
         <div class="do">
           <button class="btn" type="button" data-copy={prompt}><CopyMark /><span data-said>Copy prompt for your agent</span></button>
           <a href="#parts">Browse components<Icon name="down" /></a>

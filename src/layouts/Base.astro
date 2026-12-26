@@ -1,6 +1,6 @@
 ---
 import "@/styles/site.css";
-import { licence } from "@/data/details";
+import { licence, repo } from "@/data/details";
 import { pages } from "@/data/pages";
 import { site } from "@/data/source";
 interface Props { title: string; description: string; path: string; image: string; markdown?: string; schema: object }
@@ -96,6 +96,7 @@ const url = `${site}${path}`;
       <nav aria-label="Main">
         <a href="/#parts">Components</a>
         <a href="/#agents">For agents</a>
+        <a href={repo}>GitHub</a>
       </nav>
     </header>
     <main id="main"><slot /></main>
@@ -106,6 +107,7 @@ const url = `${site}${path}`;
         <a href="/?view=list#parts">All components</a>
         {pages.map((p) => <a href={`/${p.slug}`}>{p.title.replace(" Fidget", "")}</a>)}
         {licence.name && (licence.url ? <a href={licence.url}>{licence.name} licence</a> : <span>{licence.name} licence</span>)}
+        <a href={repo}>GitHub</a>
         <a href="/llms.txt">llms.txt</a>
         <a href="/r/registry.json">Registry</a>
       </nav>

@@ -58,6 +58,13 @@ export const pages: Page[] = [
         title: "The components in your project",
         text: ["Once installed, the components are your own code. They send nothing anywhere. Darkroom Image and Lenticular Compare load the pictures you give them, from wherever you put them."],
       },
+      ...some(reachable, {
+        title: "Questions",
+        text: ["The Contact page says how to ask about any of this. Issues on GitHub are public, so leave out anything private."],
+        links: [{ label: "Contact", href: "/contact" }],
+      }),
+      // Change the date when anything on this page changes.
+      { text: ["Last updated on 26 December 2026."] },
     ],
   },
   ...some(reachable, {

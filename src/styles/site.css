@@ -29,6 +29,8 @@ pre::-webkit-scrollbar-thumb:is(:hover,:active){background-color:var(--bar-on)}
 .top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--pad);font-weight:520}
 .top a{text-decoration:none;padding:8px 0}
 .top nav{display:flex;gap:clamp(16px,2.4vw,32px)}
+/* No room for a third link on the smallest phones. The footer has it too. */
+@media (max-width:380px){.top nav a:last-child{display:none}}
 @media (hover:hover){.top a:hover,.foot a:hover,.table a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
 /* The dot of the i is the steel ball from the front page. */
 .mark i{position:relative;margin-left:.035em;font-style:normal}

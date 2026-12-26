@@ -957,7 +957,7 @@ jobs.push(["links, registry and agent files", async () => {
     return res.text();
   };
   const seen = new Set();
-  for (const from of ["/", "/about", "/privacy", ...slugs.map((s) => `/c/${s}`)])
+  for (const from of ["/", "/about", "/contact", "/privacy", ...slugs.map((s) => `/c/${s}`)])
     for (const [, href] of (await text(from)).matchAll(/<(?:a|link)\b[^>]*?href="(\/[^"#]*)/g)) seen.add(href);
   await Promise.all([...seen].map(text));
   const registry = JSON.parse(await text("/r/registry.json"));
@@ -972,7 +972,7 @@ jobs.push(["links, registry and agent files", async () => {
   const skill = JSON.parse(await text("/.well-known/agent-skills/index.json")).skills[0];
   assert.equal(skill.digest, `sha256:${createHash("sha256").update(await text("/.well-known/agent-skills/fidget/SKILL.md")).digest("hex")}`);
   // Crawlers that do not run scripts still get the words.
-  for (const path of ["/", "/about", "/privacy", "/c/prism-slider"]) {
+  for (const path of ["/", "/about", "/contact", "/privacy", "/c/prism-slider"]) {
     const html = await text(path);
     assert.ok(/<h1/.test(html) && html.replace(/<(script|style)[\s\S]*?<\/\1>|<[^>]+>/g, " ").replace(/\s+/g, " ").length > 700, `${path} is thin without scripts`);
   }

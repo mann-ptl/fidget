@@ -56,7 +56,7 @@ SITE_URL=https://your-domain.example pnpm build   # static site in dist/
 
 `dist/` runs anywhere that serves `/about` from `about.html` and unknown addresses from `404.html`. Two files are set up for Vercel: `vercel.json` (headers) and `middleware.ts`, which gives agents a page as markdown when they ask for `Accept: text/markdown`. Without it they can still add `.md` to any address.
 
-Before the first launch, fill in the TODOs in `src/data/details.ts`. The build lists what is missing, and empty ones stay off the site. If you add analytics or anything else from another company, change the Privacy page in `src/data/pages.ts` to match.
+`src/data/details.ts` says who makes the site, where to reach them and who hosts it. Change it if you publish your own copy or move to another host. The build lists what is missing, and empty ones stay off the site. If you add analytics or anything else from another company, change the Privacy page in `src/data/pages.ts` to match.
 
 ## Contributing
 
