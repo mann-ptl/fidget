@@ -847,7 +847,8 @@ jobs.push(["a mark in wax is cut again when its font arrives", async () => {
 }]);
 jobs.push(["data that comes late, the last page and a menu with markup", async () => {
   const { page: p, errors, close } = await open("/stage/limits", { viewport: { width: 900, height: 4800 } });
-  await p.click("#late");
+  // A click waits for a frame, and this page is slow to give one while it starts.
+  await p.locator("#late").press("Enter");
   await p.waitForSelector("#later .fg-knit canvas");
   await sharp(p, "#later");
   // Only the box around them gets narrower, so the window has nothing to say about it.
