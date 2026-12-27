@@ -135,9 +135,12 @@ export function DandelionLike({ label, liked, defaultLiked = false, onChange, co
         // In the air a seed hangs under its hairs, so it swings upright.
         const up = 1 - Math.exp(-age * 2.4);
         const [dx, dy] = [s.x * (1 - up) + Math.sin(age * 3 + s.luck * 6) * 0.26 * up, s.y * (1 - up) - up];
-        const alpha = dim(s.z) * clamp(1.25 - age / (2.1 + s.luck * 1.2), 0, 1) * clamp((w - x) / 40, 0, 1) * clamp((y - R * 0.95) / 34, 0, 1);
-        // Some drift towards you and some away.
-        if (alpha > 0.01) seed(g, x, y, dx, dy, R * size * (2 - size) * (1 + s.z * 0.34 * Math.min(age, 1.6)), alpha, ink, s.z);
+        // Some drift towards you and some away, and all of them get smaller with distance.
+        const long = R * size * (2 - size) * (1 + s.z * 0.2 * Math.min(age, 1.6)) * (1 - 0.42 * (1 - Math.exp(-age * 1.6)));
+        // It is gone before its hairs reach the edge of the canvas, which would cut them off in a straight line.
+        const [right, top] = [w - x - long * (0.74 * dx + 0.35), y + long * (0.74 * dy - 0.47)];
+        const alpha = dim(s.z) * clamp(1.25 - age / (2.1 + s.luck * 1.2), 0, 1) * clamp(right / 70, 0, 1) * clamp(top / 26, 0, 1);
+        if (alpha > 0.01) seed(g, x, y, dx, dy, long, alpha, ink, s.z);
       }
       g.globalAlpha = 1;
     },
