@@ -12,11 +12,21 @@ export const check = async (p) => {
   if (await p.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
   // A seed fades out before its hairs reach the edge of the canvas. Before, the edge cut them off in a straight line.
   const cut = await p.evaluate(async () => {
-    const button = document.querySelector(".fg-dandy"), c = button.querySelector("canvas"), g = c.getContext("2d");
-    const most = (...box) => g.getImageData(...box).data.reduce((max, v, i) => (i % 4 === 3 ? Math.max(max, v) : max), 0);
+    const button = document.querySelector(".fg-dandy"), c = button.querySelector("canvas");
+    // Reading the canvas itself on every frame slows down the pages that are tested at the same time.
+    const strip = Object.assign(document.createElement("canvas"), { width: 4, height: Math.max(c.width, c.height) }).getContext("2d", { willReadFrequently: true });
     let max = 0;
     button.click();
-    for (const end = performance.now() + 2200; performance.now() < end; await new Promise(requestAnimationFrame)) max = Math.max(max, most(c.width - 2, 0, 2, c.height), most(0, 0, c.width, 2));
+    for (let i = 0; i < 22; i++) {
+      await new Promise((r) => setTimeout(r, 100));
+      strip.setTransform(1, 0, 0, 1, 0, 0);
+      strip.clearRect(0, 0, 4, strip.canvas.height);
+      strip.drawImage(c, 2 - c.width, 0);
+      strip.clearRect(2, 0, 2, strip.canvas.height);
+      strip.setTransform(0, 1, 1, 0, 2, 0); // the top edge, turned to stand beside the right one
+      strip.drawImage(c, 0, 0, c.width, 2, 0, 0, c.width, 2);
+      max = strip.getImageData(0, 0, 4, strip.canvas.height).data.reduce((most, v, i) => (i % 4 === 3 ? Math.max(most, v) : most), max);
+    }
     return max;
   });
   assert.ok(cut < 16, `seeds are cut off at the edge, at ${cut} of 255`);
